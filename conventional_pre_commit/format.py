@@ -43,10 +43,10 @@ class Commit:
         commit_msg = commit_msg or self.message
         return re.sub(self.r_comment, "", commit_msg, flags=re.MULTILINE)
 
-    def _strip_verbose_commit_ignored(self, commit_msg: str = ""):
+    def _strip_verbose_commit_ignored(self, commit_msg: str=''):
         """Strip the ignored part of a verbose commit message."""
         commit_msg = commit_msg or self.message
-        return re.sub(self.r_verbose_commit_ignored, "", commit_msg, flags=re.DOTALL | re.MULTILINE)
+        return re.sub(self.r_verbose_commit_ignored, "", commit_msg, flags=re.DOTALL)
 
     def clean(self, commit_msg: str = ""):
         """
