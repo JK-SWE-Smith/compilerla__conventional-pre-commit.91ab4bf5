@@ -158,18 +158,6 @@ class ConventionalCommit(Commit):
         """Regex str for the body, with multiline support."""
         return r"(?P<multi>\r?\n(?P<sep>^$\r?\n)?.+)?"
 
-    @property
-    def regex(self):
-        """`re.Pattern` for ConventionalCommits formatting."""
-        types_pattern = f"^(?P<type>{self.r_types})?"
-        scope_pattern = f"(?P<scope>{self.r_scope})?"
-        delim_pattern = f"(?P<delim>{self.r_delim})?"
-        subject_pattern = f"(?P<subject>{self.r_subject})?"
-        body_pattern = f"(?P<body>{self.r_body})?"
-        pattern = types_pattern + scope_pattern + delim_pattern + subject_pattern + body_pattern
-
-        return re.compile(pattern, re.MULTILINE)
-
     def errors(self, commit_msg: str = "") -> List[str]:
         """
         Return a list of missing Conventional Commit components from a commit message.
