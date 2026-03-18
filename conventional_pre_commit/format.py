@@ -57,16 +57,16 @@ class Commit:
         commit_msg = self._strip_comments(commit_msg)
         return commit_msg
 
-    def has_autosquash_prefix(self, commit_msg: str = ""):
+    def has_autosquash_prefix(self, commit_msg: str=''):
         """
         Returns True if input starts with one of the autosquash prefixes used in git.
         See the documentation, please https://git-scm.com/docs/git-rebase.
         """
-        commit_msg = self.clean(commit_msg)
-        pattern = f"^(({self.r_autosquash_prefixes})! ).*$"
-        regex = re.compile(pattern, re.DOTALL)
-
-        return bool(regex.match(commit_msg))
+        commit_msg = self.clean(commit_msg) or self.message
+        # Match start of string, followed by one of the prefixes, optionally with "!"
+        # Use word boundary \b to ensure we match complete prefixes
+        pattern = rf"^(?:{self.r_autosquash_prefixes})!?\b"
+        return bool(re.match(pattern, commit_msg.lower()))
 
     def is_merge(self, commit_msg: str = ""):
         """
