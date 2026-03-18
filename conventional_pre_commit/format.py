@@ -177,17 +177,8 @@ class ConventionalCommit(Commit):
         match = self.match(commit_msg)
         groups = match.groupdict() if match else {}
 
-        # With a type error, the rest of the components will be unmatched
-        # even if the overall structure of the commit is correct,
-        # since a correct type must come first.
-        #
-        # E.g. with an invalid type:
-        #
-        #    invalid: this is a commit
-        #
-        # The delim, subject, and body components would all be missing from the match
-        # there's no need to notify on the other components when the type is invalid
         if not groups.get("type"):
+            groups.pop("type", None)
             groups.pop("delim", None)
             groups.pop("subject", None)
             groups.pop("body", None)
