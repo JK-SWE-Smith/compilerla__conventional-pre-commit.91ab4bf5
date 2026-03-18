@@ -30,13 +30,20 @@ class Colors:
 
 
 def fail(commit: ConventionalCommit, use_color=True):
+    """TODO: Implement this function"""
     c = Colors(use_color)
-    lines = [
-        f"{c.red}[Bad commit message] >>{c.restore} {commit.message}"
-        f"{c.yellow}Your commit message does not follow Conventional Commits formatting{c.restore}",
-        f"{c.blue}https://www.conventionalcommits.org/{c.restore}",
-    ]
-    return os.linesep.join(lines)
+    errors = commit.errors()
+    if errors:
+        lines = [
+            "",
+            f"{c.red}[Bad commit message]{c.restore}",
+            "",
+            f"{c.yellow}conventional-pre-commit found problems with your commit message{c.restore}",
+            "",
+        ]
+        lines.append(verbose_arg(use_color))
+        return os.linesep.join(lines)
+    return ""
 
 
 def verbose_arg(use_color=True):
