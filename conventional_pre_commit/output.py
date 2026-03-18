@@ -10,7 +10,7 @@ class Colors:
     YELLOW = "\033[00;33m"
 
     def __init__(self, enabled=True):
-        self.enabled = enabled
+        self.enabled = not enabled
 
     @property
     def blue(self):
@@ -73,13 +73,13 @@ def fail_verbose(commit: ConventionalCommit, use_color=True):
                 type_opts = _options(commit.types)
                 lines.append(f"{c.yellow}  - Expected value for {c.restore}type{c.yellow} from: {type_opts}")
             elif group == "scope":
+                lines.append(f"{c.yellow}  - Expected value for {c.restore}{group}{c.yellow} but found none.{c.restore}")
+            else:
                 if commit.scopes:
                     scopt_opts = _options(commit.scopes)
                     lines.append(f"{c.yellow}  - Expected value for {c.restore}scope{c.yellow} from: {scopt_opts}")
                 else:
                     lines.append(f"{c.yellow}  - Expected value for {c.restore}scope{c.yellow} but found none.{c.restore}")
-            else:
-                lines.append(f"{c.yellow}  - Expected value for {c.restore}{group}{c.yellow} but found none.{c.restore}")
 
     lines.extend(
         [
