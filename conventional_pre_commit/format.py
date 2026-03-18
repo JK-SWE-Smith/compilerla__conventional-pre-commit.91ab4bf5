@@ -161,7 +161,7 @@ class ConventionalCommit(Commit):
     @property
     def regex(self):
         """`re.Pattern` for ConventionalCommits formatting."""
-        types_pattern = f"^(?P<type>{self.r_types})?"
+        types_pattern = f"^(?P<type>{self.r_types})+"
         scope_pattern = f"(?P<scope>{self.r_scope})?"
         delim_pattern = f"(?P<delim>{self.r_delim})?"
         subject_pattern = f"(?P<subject>{self.r_subject})?"
