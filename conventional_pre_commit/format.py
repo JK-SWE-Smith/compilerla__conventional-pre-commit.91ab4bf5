@@ -82,7 +82,7 @@ class Commit:
         return bool(re.match(r"^merge\b", commit_msg.lower()))
 
 
-class ConventionalCommit(Commit):
+class ConventionalCommit():
     """
     Impelements checks for Conventional Commits formatting.
 
