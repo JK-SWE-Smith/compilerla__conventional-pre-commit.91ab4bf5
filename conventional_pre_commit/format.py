@@ -156,7 +156,11 @@ class ConventionalCommit(Commit):
     @property
     def r_body(self):
         """Regex str for the body, with multiline support."""
-        return r"(?P<multi>\r?\n(?P<sep>^$\r?\n)?.+)?"
+        # Body is optional and starts with a blank line after the subject
+        # (?P<sep>\r?\n\r?\n) - blank line separator (CRLF or LF)
+        # (?P<multi>.*) - multiline body content
+        # The body continues until end of string, with multiline flag
+        return r"(?P<sep>\r?\n\r?\n)(?P<multi>.*)"
 
     @property
     def regex(self):
