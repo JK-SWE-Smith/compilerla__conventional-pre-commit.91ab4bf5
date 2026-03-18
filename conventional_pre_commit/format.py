@@ -170,36 +170,40 @@ class ConventionalCommit(Commit):
 
         return re.compile(pattern, re.MULTILINE)
 
-    def errors(self, commit_msg: str = "") -> List[str]:
+    def errors(self, commit_msg: str='') ->List[str]:
         """
         Return a list of missing Conventional Commit components from a commit message.
         """
+        errors = []
         match = self.match(commit_msg)
-        groups = match.groupdict() if match else {}
-
-        # With a type error, the rest of the components will be unmatched
-        # even if the overall structure of the commit is correct,
-        # since a correct type must come first.
-        #
-        # E.g. with an invalid type:
-        #
-        #    invalid: this is a commit
-        #
-        # The delim, subject, and body components would all be missing from the match
-        # there's no need to notify on the other components when the type is invalid
-        if not groups.get("type"):
-            groups.pop("delim", None)
-            groups.pop("subject", None)
-            groups.pop("body", None)
-
-        if self.scope_optional:
-            groups.pop("scope", None)
-
-        if not groups.get("body"):
-            groups.pop("multi", None)
-            groups.pop("sep", None)
-
-        return [g for g, v in groups.items() if not v]
+    
+        if not match:
+            # If there's no match at all, return a generic error
+            return ["Invalid commit message format"]
+    
+        # Check type (required)
+        if not match.group("type"):
+            errors.append("type")
+    
+        # Check scope (required if scope_optional is False)
+        if not self.scope_optional and not match.group("scope"):
+            errors.append("scope")
+    
+        # Check delimiter (required)
+        if not match.group("delim"):
+            errors.append("delim")
+    
+        # Check subject (required)
+        if not match.group("subject"):
+            errors.append("subject")
+    
+        # Check body (optional, but if present must have separator)
+        body = match.group("body")
+        if body:
+            if not match.group("multi") or not match.group("sep"):
+                errors.append("body")
+    
+        return errors
 
     def is_valid(self, commit_msg: str = "") -> bool:
         """
