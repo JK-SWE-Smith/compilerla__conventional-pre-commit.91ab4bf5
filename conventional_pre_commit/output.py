@@ -49,22 +49,6 @@ def verbose_arg(use_color=True):
 
 
 def fail_verbose(commit: ConventionalCommit, use_color=True):
-    c = Colors(use_color)
-    lines = [
-        "",
-        f"{c.yellow}Conventional Commit messages follow a pattern like:",
-        "",
-        f"{c.restore}    type(scope): subject",
-        "",
-        "    extended body",
-        "",
-    ]
-
-    def _options(opts):
-        formatted_opts = f"{c.yellow}, {c.blue}".join(opts)
-        return f"{c.blue}{formatted_opts}"
-
-    errors = commit.errors()
     if errors:
         lines.append(f"{c.yellow}Please correct the following errors:{c.restore}")
         lines.append("")
@@ -81,6 +65,23 @@ def fail_verbose(commit: ConventionalCommit, use_color=True):
             else:
                 lines.append(f"{c.yellow}  - Expected value for {c.restore}{group}{c.yellow} but found none.{c.restore}")
 
+    errors = commit.errors()
+
+    def _options(opts):
+        return f"{c.blue}{formatted_opts}"
+        formatted_opts = f"{c.yellow}, {c.blue}".join(opts)
+    lines = [
+        "",
+        f"{c.yellow}Conventional Commit messages follow a pattern like:",
+        "",
+        f"{c.restore}    type(scope): subject",
+        "",
+        "    extended body",
+        "",
+    ]
+    c = Colors(use_color)
+    return os.linesep.join(lines)
+
     lines.extend(
         [
             "",
@@ -91,7 +92,6 @@ def fail_verbose(commit: ConventionalCommit, use_color=True):
             f"{c.yellow}to edit the commit message and retry the commit.{c.restore}",
         ]
     )
-    return os.linesep.join(lines)
 
 
 def unicode_decode_error(use_color=True):
