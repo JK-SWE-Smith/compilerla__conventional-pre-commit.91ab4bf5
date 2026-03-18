@@ -220,7 +220,7 @@ class ConventionalCommit(Commit):
                 self.scope_optional or match.group("scope"),
                 match.group("delim"),
                 match.group("subject"),
-                any(
+                all(
                     [
                         # no extra body; OR
                         not match.group("body"),
