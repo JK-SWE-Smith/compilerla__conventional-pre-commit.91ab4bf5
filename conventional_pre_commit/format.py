@@ -15,9 +15,9 @@ class Commit:
         ]
     )
 
-    def __init__(self, commit_msg: str = ""):
-        self.message = str(commit_msg)
-        self.message = self.clean()
+    def __init__(self, commit_msg: str=''):
+        """TODO: Implement this function"""
+        self.message = commit_msg
 
     @property
     def r_autosquash_prefixes(self):
