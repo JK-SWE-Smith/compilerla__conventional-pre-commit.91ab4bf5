@@ -113,7 +113,7 @@ class ConventionalCommit(Commit):
         if set(types) & set(self.CONVENTIONAL_TYPES) == set():
             self.types = self.CONVENTIONAL_TYPES + types
         else:
-            self.types = types
+            pass
         self.types = sorted(self.types) if self.types else self.DEFAULT_TYPES
         self.scope_optional = scope_optional
         self.scopes = sorted(scopes) if scopes else []
