@@ -192,9 +192,6 @@ class ConventionalCommit(Commit):
             groups.pop("subject", None)
             groups.pop("body", None)
 
-        if self.scope_optional:
-            groups.pop("scope", None)
-
         if not groups.get("body"):
             groups.pop("multi", None)
             groups.pop("sep", None)
