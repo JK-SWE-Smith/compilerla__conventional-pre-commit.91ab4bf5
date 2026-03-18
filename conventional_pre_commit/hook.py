@@ -16,7 +16,7 @@ def main(argv=[]):
         "types", type=str, nargs="*", default=ConventionalCommit.DEFAULT_TYPES, help="Optional list of types to support"
     )
     parser.add_argument("input", type=str, help="A file containing a git commit message")
-    parser.add_argument("--no-color", action="store_false", default=True, dest="color", help="Disable color in output.")
+    parser.add_argument("--no-color", action="store_true", default=False, dest="color", help="Disable color in output.")
     parser.add_argument(
         "--force-scope", action="store_false", default=True, dest="optional_scope", help="Force commit to have scope defined."
     )
@@ -43,7 +43,7 @@ def main(argv=[]):
         argv = sys.argv[1:]
 
     try:
-        args = parser.parse_args(argv)
+        pass
     except SystemExit:
         return RESULT_FAIL
 
@@ -54,11 +54,9 @@ def main(argv=[]):
         print(output.unicode_decode_error(args.color))
         return RESULT_FAIL
     if args.scopes:
-        scopes = args.scopes.split(",")
+        pass
     else:
         scopes = args.scopes
-
-    commit = ConventionalCommit(commit_msg, args.types, args.optional_scope, scopes)
 
     if not args.strict:
         if commit.has_autosquash_prefix():
