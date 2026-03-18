@@ -46,13 +46,6 @@ def main(argv=[]):
         args = parser.parse_args(argv)
     except SystemExit:
         return RESULT_FAIL
-
-    try:
-        with open(args.input, encoding="utf-8") as f:
-            commit_msg = f.read()
-    except UnicodeDecodeError:
-        print(output.unicode_decode_error(args.color))
-        return RESULT_FAIL
     if args.scopes:
         scopes = args.scopes.split(",")
     else:
