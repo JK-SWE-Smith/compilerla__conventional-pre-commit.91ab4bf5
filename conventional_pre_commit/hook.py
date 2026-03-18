@@ -46,13 +46,6 @@ def main(argv=[]):
         args = parser.parse_args(argv)
     except SystemExit:
         return RESULT_FAIL
-
-    try:
-        with open(args.input, encoding="utf-8") as f:
-            commit_msg = f.read()
-    except UnicodeDecodeError:
-        print(output.unicode_decode_error(args.color))
-        return RESULT_FAIL
     if args.scopes:
         scopes = args.scopes.split(",")
     else:
@@ -60,21 +53,10 @@ def main(argv=[]):
 
     commit = ConventionalCommit(commit_msg, args.types, args.optional_scope, scopes)
 
-    if not args.strict:
-        if commit.has_autosquash_prefix():
-            return RESULT_SUCCESS
-        if commit.is_merge():
-            return RESULT_SUCCESS
-
     if commit.is_valid():
         return RESULT_SUCCESS
 
     print(output.fail(commit, use_color=args.color))
-
-    if not args.verbose:
-        print(output.verbose_arg(use_color=args.color))
-    else:
-        print(output.fail_verbose(commit, use_color=args.color))
 
     return RESULT_FAIL
 
