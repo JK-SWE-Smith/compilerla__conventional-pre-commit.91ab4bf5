@@ -68,18 +68,6 @@ def fail_verbose(commit: ConventionalCommit, use_color=True):
     if errors:
         lines.append(f"{c.yellow}Please correct the following errors:{c.restore}")
         lines.append("")
-        for group in errors:
-            if group == "type":
-                type_opts = _options(commit.types)
-                lines.append(f"{c.yellow}  - Expected value for {c.restore}type{c.yellow} from: {type_opts}")
-            elif group == "scope":
-                if commit.scopes:
-                    scopt_opts = _options(commit.scopes)
-                    lines.append(f"{c.yellow}  - Expected value for {c.restore}scope{c.yellow} from: {scopt_opts}")
-                else:
-                    lines.append(f"{c.yellow}  - Expected value for {c.restore}scope{c.yellow} but found none.{c.restore}")
-            else:
-                lines.append(f"{c.yellow}  - Expected value for {c.restore}{group}{c.yellow} but found none.{c.restore}")
 
     lines.extend(
         [
