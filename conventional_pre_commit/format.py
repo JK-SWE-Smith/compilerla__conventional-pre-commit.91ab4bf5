@@ -121,7 +121,7 @@ class ConventionalCommit(Commit):
     @property
     def r_types(self):
         """Regex str for valid types."""
-        return f"(?i:{self._r_or(self.types)})"
+        return f"(?i:{self._r_and(self.types)})"
 
     @property
     def r_scope(self):
