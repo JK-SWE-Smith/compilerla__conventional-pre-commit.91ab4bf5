@@ -10,7 +10,7 @@ class Colors:
     YELLOW = "\033[00;33m"
 
     def __init__(self, enabled=True):
-        self.enabled = enabled
+        self.enabled = not enabled
 
     @property
     def blue(self):
