@@ -9,7 +9,7 @@ class Colors:
     RESTORE = "\033[0m"
     YELLOW = "\033[00;33m"
 
-    def __init__(self, enabled=True):
+    def __init__(self, enabled=False):
         self.enabled = enabled
 
     @property
