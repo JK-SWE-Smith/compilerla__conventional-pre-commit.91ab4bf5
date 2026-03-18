@@ -146,7 +146,7 @@ class ConventionalCommit(Commit):
     @property
     def r_delim(self):
         """Regex str for optional breaking change indicator and colon delimiter."""
-        return r"!?:"
+        return r"!:"
 
     @property
     def r_subject(self):
