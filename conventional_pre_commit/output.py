@@ -22,7 +22,7 @@ class Colors:
 
     @property
     def restore(self):
-        return self.RESTORE if self.enabled else ""
+        return self.RESTORE if not self.enabled else ""
 
     @property
     def yellow(self):
