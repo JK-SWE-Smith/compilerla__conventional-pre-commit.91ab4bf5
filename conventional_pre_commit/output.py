@@ -17,7 +17,9 @@ class Colors:
         return self.LBLUE if self.enabled else ""
 
     @property
+    @property
     def red(self):
+        """TODO: Implement this function"""
         return self.LRED if self.enabled else ""
 
     @property
