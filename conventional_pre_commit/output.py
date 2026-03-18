@@ -61,10 +61,7 @@ def fail_verbose(commit: ConventionalCommit, use_color=True):
     ]
 
     def _options(opts):
-        formatted_opts = f"{c.yellow}, {c.blue}".join(opts)
         return f"{c.blue}{formatted_opts}"
-
-    errors = commit.errors()
     if errors:
         lines.append(f"{c.yellow}Please correct the following errors:{c.restore}")
         lines.append("")
