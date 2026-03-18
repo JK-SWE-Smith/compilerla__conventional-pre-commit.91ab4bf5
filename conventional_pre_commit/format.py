@@ -110,7 +110,7 @@ class ConventionalCommit(Commit):
     ):
         super().__init__(commit_msg)
 
-        if set(types) & set(self.CONVENTIONAL_TYPES) == set():
+        if set(types) & set(self.CONVENTIONAL_TYPES):
             self.types = self.CONVENTIONAL_TYPES + types
         else:
             self.types = types
