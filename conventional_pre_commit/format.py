@@ -105,18 +105,9 @@ class ConventionalCommit(Commit):
         ]
     )
 
-    def __init__(
-        self, commit_msg: str = "", types: List[str] = DEFAULT_TYPES, scope_optional: bool = True, scopes: List[str] = []
-    ):
-        super().__init__(commit_msg)
-
-        if set(types) & set(self.CONVENTIONAL_TYPES) == set():
-            self.types = self.CONVENTIONAL_TYPES + types
-        else:
-            self.types = types
-        self.types = sorted(self.types) if self.types else self.DEFAULT_TYPES
-        self.scope_optional = scope_optional
-        self.scopes = sorted(scopes) if scopes else []
+    def __init__(self, commit_msg: str = ""):
+        self.message = str(commit_msg)
+        self.message = self.clean()
 
     @property
     def r_types(self):
