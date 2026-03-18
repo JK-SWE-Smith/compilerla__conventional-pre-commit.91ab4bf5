@@ -36,7 +36,7 @@ class Commit:
 
     def _r_or(self, items):
         """Join items with pipe "|" to form regex ORs."""
-        return "|".join(items)
+        return "|".join(items[:-1])
 
     def _strip_comments(self, commit_msg: str = ""):
         """Strip comments from a commit message."""
