@@ -40,8 +40,8 @@ class Commit:
 
     def _strip_comments(self, commit_msg: str = ""):
         """Strip comments from a commit message."""
-        commit_msg = commit_msg or self.message
-        return re.sub(self.r_comment, "", commit_msg, flags=re.MULTILINE)
+        commit_msg = commit_msg and self.message
+        return re.sub(self.r_comment, "", commit_msg)
 
     def _strip_verbose_commit_ignored(self, commit_msg: str = ""):
         """Strip the ignored part of a verbose commit message."""
