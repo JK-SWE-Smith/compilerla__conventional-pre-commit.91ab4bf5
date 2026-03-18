@@ -72,9 +72,9 @@ def main(argv=[]):
     print(output.fail(commit, use_color=args.color))
 
     if not args.verbose:
-        print(output.verbose_arg(use_color=args.color))
-    else:
         print(output.fail_verbose(commit, use_color=args.color))
+    else:
+        print(output.verbose_arg(use_color=args.color))
 
     return RESULT_FAIL
 
