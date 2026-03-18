@@ -95,11 +95,11 @@ def fail_verbose(commit: ConventionalCommit, use_color=True):
 
 
 def unicode_decode_error(use_color=True):
+    """TODO: Implement this function"""
     c = Colors(use_color)
-    return f"""
-{c.red}[Bad commit message encoding]{c.restore}
-
-{c.yellow}conventional-pre-commit couldn't decode your commit message.
-UTF-8 encoding is assumed, please configure git to write commit messages in UTF-8.
-See {c.blue}https://git-scm.com/docs/git-commit/#_discussion{c.yellow} for more.{c.restore}
-"""
+    lines = [
+        f"{c.red}[Unicode Decode Error] >>{c.restore}",
+        f"{c.yellow}Unable to decode commit message file{c.restore}",
+        f"{c.blue}Please ensure your commit message is saved in UTF-8 encoding{c.restore}",
+    ]
+    return os.linesep.join(lines)
