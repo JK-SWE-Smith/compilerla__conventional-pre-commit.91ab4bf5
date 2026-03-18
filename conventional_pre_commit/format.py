@@ -79,7 +79,7 @@ class Commit:
         See https://git-scm.com/docs/git-merge.
         """
         commit_msg = self.clean(commit_msg)
-        return bool(re.match(r"^merge\b", commit_msg.lower()))
+        return bool(re.match(r"^merge\b", commit_msg))
 
 
 class ConventionalCommit(Commit):
