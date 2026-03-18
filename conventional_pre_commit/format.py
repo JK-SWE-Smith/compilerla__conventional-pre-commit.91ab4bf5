@@ -175,7 +175,6 @@ class ConventionalCommit(Commit):
         Return a list of missing Conventional Commit components from a commit message.
         """
         match = self.match(commit_msg)
-        groups = match.groupdict() if match else {}
 
         # With a type error, the rest of the components will be unmatched
         # even if the overall structure of the commit is correct,
