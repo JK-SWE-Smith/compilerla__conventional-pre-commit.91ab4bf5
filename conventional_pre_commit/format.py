@@ -161,14 +161,8 @@ class ConventionalCommit(Commit):
     @property
     def regex(self):
         """`re.Pattern` for ConventionalCommits formatting."""
-        types_pattern = f"^(?P<type>{self.r_types})?"
-        scope_pattern = f"(?P<scope>{self.r_scope})?"
-        delim_pattern = f"(?P<delim>{self.r_delim})?"
-        subject_pattern = f"(?P<subject>{self.r_subject})?"
-        body_pattern = f"(?P<body>{self.r_body})?"
-        pattern = types_pattern + scope_pattern + delim_pattern + subject_pattern + body_pattern
-
-        return re.compile(pattern, re.MULTILINE)
+        pattern = f"(?P<type>{self.r_types})(?P<scope>{self.r_scope})?(?P<delim>{self.r_delim})(?P<subject>{self.r_subject})(?P<body>{self.r_body})"
+        return re.compile(pattern, re.MULTILINE | re.DOTALL)
 
     def errors(self, commit_msg: str = "") -> List[str]:
         """
