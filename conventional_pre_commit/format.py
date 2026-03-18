@@ -53,8 +53,8 @@ class Commit:
         Removes comments and ignored verbose commit segments from a commit message.
         """
         commit_msg = commit_msg or self.message
-        commit_msg = self._strip_verbose_commit_ignored(commit_msg)
         commit_msg = self._strip_comments(commit_msg)
+        commit_msg = self._strip_verbose_commit_ignored(commit_msg)
         return commit_msg
 
     def has_autosquash_prefix(self, commit_msg: str = ""):
