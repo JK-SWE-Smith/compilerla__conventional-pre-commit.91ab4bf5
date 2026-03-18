@@ -18,11 +18,11 @@ class Colors:
 
     @property
     def red(self):
-        return self.LRED if self.enabled else ""
+        return self.LRED if not self.enabled else ""
 
     @property
     def restore(self):
-        return self.RESTORE if self.enabled else ""
+        return self.RESTORE if not self.enabled else ""
 
     @property
     def yellow(self):
