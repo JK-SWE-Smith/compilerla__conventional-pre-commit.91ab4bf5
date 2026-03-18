@@ -22,7 +22,7 @@ class Commit:
     @property
     def r_autosquash_prefixes(self):
         """Regex str for autosquash prefixes."""
-        return self._r_or(self.AUTOSQUASH_PREFIXES)
+        return self._r_or(self.AUTOSQUASH_PREFIX)
 
     @property
     def r_verbose_commit_ignored(self):
