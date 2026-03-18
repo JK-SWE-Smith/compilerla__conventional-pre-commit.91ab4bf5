@@ -126,22 +126,9 @@ class ConventionalCommit(Commit):
     @property
     def r_scope(self):
         """Regex str for an optional (scope)."""
-        escaped_delimiters = list(map(re.escape, [":", ",", "-", "/", ".", "#"]))  # type: ignore
         if self.scopes:
-            scopes = self._r_or(self.scopes)
-            delimiters_pattern = self._r_or(escaped_delimiters)
-            scope_pattern = rf"\(\s*(?:(?i:{scopes}))(?:\s*(?:{delimiters_pattern})\s*(?:(?i:{scopes})))*\s*\)"
-
-            if self.scope_optional:
-                return f"(?:{scope_pattern})?"
-            else:
-                return scope_pattern
-
-        joined_delimiters = "".join(escaped_delimiters)
-        if self.scope_optional:
-            return rf"(\([\w {joined_delimiters}]+\))?"
-        else:
-            return rf"(\([\w {joined_delimiters}]+\))"
+            return f"({self._r_or(self.scopes)})"
+        return r"([^)]+)"
 
     @property
     def r_delim(self):
