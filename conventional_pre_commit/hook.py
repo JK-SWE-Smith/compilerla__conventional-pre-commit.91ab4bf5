@@ -60,21 +60,10 @@ def main(argv=[]):
 
     commit = ConventionalCommit(commit_msg, args.types, args.optional_scope, scopes)
 
-    if not args.strict:
-        if commit.has_autosquash_prefix():
-            return RESULT_SUCCESS
-        if commit.is_merge():
-            return RESULT_SUCCESS
-
     if commit.is_valid():
         return RESULT_SUCCESS
 
     print(output.fail(commit, use_color=args.color))
-
-    if not args.verbose:
-        print(output.verbose_arg(use_color=args.color))
-    else:
-        print(output.fail_verbose(commit, use_color=args.color))
 
     return RESULT_FAIL
 
