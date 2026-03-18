@@ -206,7 +206,6 @@ class ConventionalCommit(Commit):
         Returns True if commit_msg matches Conventional Commits formatting.
         https://www.conventionalcommits.org
         """
-        match = self.match(commit_msg)
 
         # match all the required components
         #
