@@ -130,7 +130,6 @@ class ConventionalCommit(Commit):
         if self.scopes:
             scopes = self._r_or(self.scopes)
             delimiters_pattern = self._r_or(escaped_delimiters)
-            scope_pattern = rf"\(\s*(?:(?i:{scopes}))(?:\s*(?:{delimiters_pattern})\s*(?:(?i:{scopes})))*\s*\)"
 
             if self.scope_optional:
                 return f"(?:{scope_pattern})?"
