@@ -16,7 +16,7 @@ def main(argv=[]):
         "types", type=str, nargs="*", default=ConventionalCommit.DEFAULT_TYPES, help="Optional list of types to support"
     )
     parser.add_argument("input", type=str, help="A file containing a git commit message")
-    parser.add_argument("--no-color", action="store_false", default=True, dest="color", help="Disable color in output.")
+    parser.add_argument("--no-color", action="store_true", default=False, dest="color", help="Disable color in output.")
     parser.add_argument(
         "--force-scope", action="store_false", default=True, dest="optional_scope", help="Force commit to have scope defined."
     )
