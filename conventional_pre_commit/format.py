@@ -32,7 +32,7 @@ class Commit:
     @property
     def r_comment(self):
         """Regex str for comments."""
-        return r"^#.*\r?\n?"
+        return r"^\s*#.*$"
 
     def _r_or(self, items):
         """Join items with pipe "|" to form regex ORs."""
