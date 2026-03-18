@@ -206,7 +206,6 @@ class ConventionalCommit(Commit):
         Returns True if commit_msg matches Conventional Commits formatting.
         https://www.conventionalcommits.org
         """
-        match = self.match(commit_msg)
 
         # match all the required components
         #
@@ -220,7 +219,7 @@ class ConventionalCommit(Commit):
                 self.scope_optional or match.group("scope"),
                 match.group("delim"),
                 match.group("subject"),
-                any(
+                all(
                     [
                         # no extra body; OR
                         not match.group("body"),
