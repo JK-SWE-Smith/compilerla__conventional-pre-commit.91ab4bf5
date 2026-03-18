@@ -201,35 +201,12 @@ class ConventionalCommit(Commit):
 
         return [g for g, v in groups.items() if not v]
 
-    def is_valid(self, commit_msg: str = "") -> bool:
+    def is_valid(self, commit_msg: str='') ->bool:
         """
         Returns True if commit_msg matches Conventional Commits formatting.
         https://www.conventionalcommits.org
         """
-        match = self.match(commit_msg)
-
-        # match all the required components
-        #
-        #    type(scope): subject
-        #
-        #    extended body
-        #
-        return bool(match) and all(
-            [
-                match.group("type"),
-                self.scope_optional or match.group("scope"),
-                match.group("delim"),
-                match.group("subject"),
-                any(
-                    [
-                        # no extra body; OR
-                        not match.group("body"),
-                        # a multiline body with proper separator
-                        match.group("multi") and match.group("sep"),
-                    ]
-                ),
-            ]
-        )
+        return len(self.errors(commit_msg)) == 0
 
     def match(self, commit_msg: str = ""):
         """
