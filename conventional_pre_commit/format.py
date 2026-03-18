@@ -6,69 +6,66 @@ class Commit:
     """
     Base class for inspecting commit message formatting.
     """
+    AUTOSQUASH_PREFIXES = sorted(['amend', 'fixup', 'squash'])
 
-    AUTOSQUASH_PREFIXES = sorted(
-        [
-            "amend",
-            "fixup",
-            "squash",
-        ]
-    )
-
-    def __init__(self, commit_msg: str = ""):
-        self.message = str(commit_msg)
-        self.message = self.clean()
+    def __init__(self, commit_msg: str=''):
+        """TODO: Implement this function"""
+        self.message = commit_msg
 
     @property
     def r_autosquash_prefixes(self):
         """Regex str for autosquash prefixes."""
-        return self._r_or(self.AUTOSQUASH_PREFIXES)
+        """TODO: Implement this function"""
+        return f"^(?:{self._r_or(self.AUTOSQUASH_PREFIXES)})"
 
     @property
     def r_verbose_commit_ignored(self):
         """Regex str for the ignored part of a verbose commit message."""
-        return r"^# -{24} >8 -{24}\r?\n.*\Z"
+        """TODO: Implement this function"""
+        return r"# ------------------------ >8 ------------------------"
 
     @property
     def r_comment(self):
         """Regex str for comments."""
-        return r"^#.*\r?\n?"
+        """TODO: Implement this function"""
+        return r"^\s*#.*$"
 
     def _r_or(self, items):
         """Join items with pipe "|" to form regex ORs."""
+        """TODO: Implement this function"""
         return "|".join(items)
 
-    def _strip_comments(self, commit_msg: str = ""):
+    def _strip_comments(self, commit_msg: str=''):
         """Strip comments from a commit message."""
-        commit_msg = commit_msg or self.message
-        return re.sub(self.r_comment, "", commit_msg, flags=re.MULTILINE)
+        """TODO: Implement this function"""
+        return re.sub(self.r_comment, '', commit_msg, flags=re.MULTILINE)
 
-    def _strip_verbose_commit_ignored(self, commit_msg: str = ""):
+    def _strip_verbose_commit_ignored(self, commit_msg: str=''):
         """Strip the ignored part of a verbose commit message."""
-        commit_msg = commit_msg or self.message
-        return re.sub(self.r_verbose_commit_ignored, "", commit_msg, flags=re.DOTALL | re.MULTILINE)
+        """TODO: Implement this function"""
+        return re.sub(self.r_verbose_commit_ignored, '', commit_msg)
 
-    def clean(self, commit_msg: str = ""):
+    def clean(self, commit_msg: str=''):
         """
         Removes comments and ignored verbose commit segments from a commit message.
         """
-        commit_msg = commit_msg or self.message
-        commit_msg = self._strip_verbose_commit_ignored(commit_msg)
-        commit_msg = self._strip_comments(commit_msg)
-        return commit_msg
+        """TODO: Implement this function"""
+        msg = commit_msg or self.message
+        msg = self._strip_comments(msg)
+        msg = self._strip_verbose_commit_ignored(msg)
+        return msg.strip()
 
-    def has_autosquash_prefix(self, commit_msg: str = ""):
+    def has_autosquash_prefix(self, commit_msg: str=''):
         """
         Returns True if input starts with one of the autosquash prefixes used in git.
         See the documentation, please https://git-scm.com/docs/git-rebase.
         """
-        commit_msg = self.clean(commit_msg)
-        pattern = f"^(({self.r_autosquash_prefixes})! ).*$"
-        regex = re.compile(pattern, re.DOTALL)
+        """TODO: Implement this function"""
+        msg = commit_msg or self.message
+        msg = self.clean(msg)
+        return bool(re.match(self.r_autosquash_prefixes, msg))
 
-        return bool(regex.match(commit_msg))
-
-    def is_merge(self, commit_msg: str = ""):
+    def is_merge(self, commit_msg: str=''):
         """
         Returns True if the commit message indicates a merge commit.
         Matches messages that start with "Merge", including:
@@ -78,8 +75,9 @@ class Commit:
         - Merge tag ...
         See https://git-scm.com/docs/git-merge.
         """
-        commit_msg = self.clean(commit_msg)
-        return bool(re.match(r"^merge\b", commit_msg.lower()))
+        """TODO: Implement this function"""
+        msg = commit_msg or self.message
+        return msg.startswith("Merge")
 
 
 class ConventionalCommit(Commit):
