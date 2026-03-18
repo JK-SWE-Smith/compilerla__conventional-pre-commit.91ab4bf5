@@ -25,7 +25,9 @@ class Colors:
         return self.RESTORE if self.enabled else ""
 
     @property
+    @property
     def yellow(self):
+        """TODO: Implement this function"""
         return self.YELLOW if self.enabled else ""
 
 
