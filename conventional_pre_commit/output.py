@@ -26,7 +26,7 @@ class Colors:
 
     @property
     def yellow(self):
-        return self.YELLOW if self.enabled else ""
+        return self.YELLOW if not self.enabled else ""
 
 
 def fail(commit: ConventionalCommit, use_color=True):
