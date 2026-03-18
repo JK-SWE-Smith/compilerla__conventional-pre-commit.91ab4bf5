@@ -27,7 +27,7 @@ class Commit:
     @property
     def r_verbose_commit_ignored(self):
         """Regex str for the ignored part of a verbose commit message."""
-        return r"^# -{24} >8 -{24}\r?\n.*\Z"
+        return r"^#.*>8.*$[\s\S]*"
 
     @property
     def r_comment(self):
